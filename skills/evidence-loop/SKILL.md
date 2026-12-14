@@ -1,6 +1,10 @@
 ---
 name: evidence-loop
 description: "Is this evident? Guide a website perception review. Use when someone asks if their website is evident, how it comes across to buyers, or wants to investigate a visitor journey or verify a local change."
+version: 1.0.0
+metadata:
+  hermes:
+    tags: [reports, evidence, website-review]
 ---
 
 ## Review a site
