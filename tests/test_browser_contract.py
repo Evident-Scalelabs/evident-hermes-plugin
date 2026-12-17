@@ -333,10 +333,6 @@ class AutomaticReportTests(unittest.IsolatedAsyncioTestCase):
             validate_browser_plan(value)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PublicAssessmentTests(unittest.IsolatedAsyncioTestCase):
     async def test_url_intake_defaults_to_general_and_explicit_modes_reuse_goal(self):
         from unittest.mock import AsyncMock, patch
@@ -503,3 +499,7 @@ class ControlReceiptStorageTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):store.write(run,name,{})
             for name in ('planning-10.json','control-followup-24.json','../control-followup-1.json'):
                 with self.assertRaises(ValueError):store.write(run,name,{})
+
+
+if __name__ == "__main__":
+    unittest.main()
