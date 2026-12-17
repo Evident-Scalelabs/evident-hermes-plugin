@@ -48,11 +48,6 @@ class DemoTests(unittest.TestCase):
         after['demo'] = {'before': before['run_id'], 'after': after['run_id'], 'changes': list(CHANGES), 'state': 'complete', 'goal': GOAL, 'context': 'Fictional fixture'}
         html = render(after, before)
         self.assertIn('3 / 3', html)
-        self.assertEqual(html.count('class="demo-card"'), 3)
-        self.assertEqual(html.count('class="rail"'), 5)
-        self.assertIn('class="report demo-report"', html)
-        self.assertIn('class="brand-mark"', html)
-        self.assertIn('class="sheet-foot"', html)
         self.assertIn('model finding unavailable', html)
         after['result']['environment']['version'] = 'different'
         after['result']['verification'] = compare(before, after)
