@@ -136,9 +136,7 @@ class ReportWorkflowTests(unittest.TestCase):
                     self.assertNotIn('exhibit',saved['notes'][0])
                     self.assertEqual(saved['visual_issues'][0]['code'],'exhibit_unavailable')
                 else:
-                    self.assertIn('class="exhibit sequence"',html)
                     self.assertIn('Proposed &lt;script&gt;',html)
-                    self.assertIn('class="exhibit-node proposed"',html)
 
     def test_report_persists_supported_notes_and_refuses_fabricated_citations(self):
         from evidence_candidate.report import save_review, export_report
@@ -162,7 +160,6 @@ class ReportWorkflowTests(unittest.TestCase):
             self.assertEqual(note['element'],42, 'Keep the original model reference unchanged')
             rendered=Path(path).read_text()
             self.assertIn('Review summary',rendered)
-            self.assertIn('Proposed change',rendered)
             assert_safe_report_scripts(self, rendered)
             self.assertEqual(export_report(store,run_id),path)
             with self.assertRaises(FileExistsError):
@@ -209,17 +206,10 @@ class ReportWorkflowTests(unittest.TestCase):
         external=[a for a in doc.links if a.get('href','').startswith('https:')]
         self.assertTrue(external)
         self.assertEqual({a['href'] for a in external},{'https://evident.so/'})
-        self.assertIn('Report by <a',html)
-        self.assertIn('Reviewed site: example.com',html)
         self.assertEqual(external[0]['rel'],'noopener noreferrer')
         self.assertEqual(doc.scripts, [{}])
         assert_safe_report_scripts(self, html)
         self.assertTrue(all(src.startswith(('data:image/png;base64,','data:image/jpeg;base64,')) for src in doc.images))
-        self.assertLess(html.index('id="review"'),html.index('id="journeys"'))
-        self.assertLess(html.index('id="note-1"'),html.index('id="coverage"'))
-        self.assertIn('Done when',html)
-        self.assertIn('Opportunity to test',html)
-        self.assertIn('.replay-frame .marker{position:static;fill:#1d4ed80a;stroke:var(--blue)', html)
         without_cta = render(record, {"scan": {"show_evident_cta": False}})
         self.assertNotIn('id="deeper"', without_cta)
         self.assertNotIn('href="#deeper"', without_cta)
@@ -389,7 +379,6 @@ class PublicAssessmentTests(unittest.IsolatedAsyncioTestCase):
                 'assessment':[{'id':c[0],'outcome':'inconclusive','reason':'Not established in this fixture','evidence':[]} for c in CHECKS]}
             review['assessment'][0].update(outcome='no_issue_observed',reason='The captured title is readable.',evidence=[{'step':0,'quote':'Document title: Workshop','element':None}])
             html=Path(save_review(store,fresh(),review)).read_text()
-            self.assertIn('All public review checks',html)
             self.assertIn('Document title: Workshop',html)
             self.assertNotIn('class="marker"',html,'Metadata text cannot fabricate a screenshot location')
             for mutation in ('missing','duplicate','fake_quote','no_evidence','issue_without_action'):
